@@ -7,6 +7,13 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
 const { writeLog } = require("./logger");
+function logEventSafely(event, status) {
+  try {
+    writeLog(event, status);
+  } catch (error) {
+    console.error("Logging failed:", error.message);
+  }
+}
 
 const app = express();
 const PORT = 5000;
@@ -137,6 +144,8 @@ async function startServer() {
 
         // Use a generic message for invalid credentials
         if (!user) {
+          logEventSafely("LOGIN_FAILED", "FAILED");
+
           return res.status(401).json({
             message: "Invalid email or password."
           });
@@ -149,11 +158,12 @@ async function startServer() {
         );
 
         if (!passwordMatches) {
+          logEventSafely("LOGIN_FAILED", "FAILED");
+
           return res.status(401).json({
             message: "Invalid email or password."
-          });
-        }
-
+        });
+      }
         
         // Generate JWT after successful authentication.
         const token = jwt.sign(
@@ -175,6 +185,8 @@ async function startServer() {
           maxAge: 60 * 60 * 1000,
           path: "/api"
         });
+
+        logEventSafely("LOGIN_SUCCESS", "SUCCESS");
 
         return res.status(200).json({
           message: "Login successful!",
@@ -287,6 +299,8 @@ async function startServer() {
         secure: false,
         path: "/api"
       });
+
+      logEventSafely("LOGOUT", "SUCCESS");
 
       res.json({
         message: "Logout successful!"
