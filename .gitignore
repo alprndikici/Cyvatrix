@@ -1,1 +1,28 @@
+# macOS
 .DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Application and system logs
+backend/logs/
+*.log
+
+# Temporary transfer files
+backend-deps*.tar.gz
+jwt-server.js
+m3-server.js
+
+# Editor and temporary files
+.vscode/
+*.swp
+*.tmp
+

@@ -6,6 +6,7 @@ const { MongoClient } = require("mongodb");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
+const { writeLog } = require("./logger");
 
 const app = express();
 const PORT = 5000;
@@ -87,6 +88,9 @@ async function startServer() {
           passwordHash: passwordHash,
           createdAt: new Date()
         });
+
+        writeLog("PASSWORD_HASH_CREATED", "SUCCESS");
+        writeLog("USER_REGISTERED", "SUCCESS");
 
         return res.status(201).json({
           message: "Registration successful!",
