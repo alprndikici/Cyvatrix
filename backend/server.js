@@ -382,12 +382,12 @@ async function startServer() {
 
     app.use(
       "/api/mfa",
-      createMfaSetupRouter(users, requireAuth)
+      createMfaLoginRouter(users)
     );
 
     app.use(
       "/api/mfa",
-      createMfaLoginRouter(users)
+      createMfaSetupRouter(users, requireAuth)
     );
 
     app.listen(PORT, HOST, () => {
