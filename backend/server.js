@@ -1,4 +1,3 @@
-
 require("dotenv").config();
 
 const express = require("express");
@@ -6,12 +5,13 @@ const { MongoClient } = require("mongodb");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
+
 const createMfaSetupRouter = require("./mfa-setup");
 const { randomUUID } = require("node:crypto");
 const createMfaLoginRouter = require("./mfa-login");
 const { writeLog } = require("./logger");
-const createSecurityChecklistRouter =
-  require("./security-checklist");
+
+const createSecurityChecklistRouter = require("./security-checklist");
 
 function logEventSafely(event, status) {
   try {
