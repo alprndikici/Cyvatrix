@@ -23,7 +23,9 @@ const routes = {
   "/mfa-login.html": "mfa-login.html",
   "/js/mfa-login.js": "js/mfa-login.js",
   "/vulnerability.html": "vulnerability.html",
-  "/js/vulnerability.js": "js/vulnerability.js"
+  "/js/vulnerability.js": "js/vulnerability.js",
+  "/password-checker.html": "password-checker.html",
+  "/js/password-checker.js": "js/password-checker.js"
 };
 
 const mimeTypes = {
