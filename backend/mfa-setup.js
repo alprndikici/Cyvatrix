@@ -217,6 +217,115 @@ function createMfaSetupRouter(users, requireAuth) {
     }
   });
 
+
+  // Enable MFA after successful setup verification.
+  router.post("/enable", async (req, res) => {
+    try {
+      if (req.user.mfa?.enabled === true) {
+        return res.status(409).json({
+          message: "MFA is already enabled."
+        });
+      }
+
+      const password = req.body?.password;
+
+      if (
+        typeof password !== "string" ||
+        password.length === 0 ||
+        password.length > 1024
+      ) {
+        return res.status(400).json({
+          message: "Current password is required."
+        });
+      }
+
+      const mfa = req.user.mfa || {};
+      const now = new Date();
+
+      // Require a recently verified setup.
+      if (
+        mfa.setupVerified !== true ||
+        !mfa.pendingEncrypted ||
+        !(mfa.pendingExpiresAt instanceof Date) ||
+        mfa.pendingExpiresAt <= now ||
+        !Number.isSafeInteger(mfa.pendingLastStep)
+      ) {
+        return res.status(400).json({
+          message:
+            "MFA setup is not verified or has expired."
+        });
+      }
+
+      // Reconfirm the account password.
+      const passwordMatches = await bcrypt.compare(
+        password,
+        req.user.passwordHash
+      );
+
+      if (!passwordMatches) {
+        return res.status(401).json({
+          message: "Incorrect password."
+        });
+      }
+
+      // Activate MFA atomically in MongoDB.
+      const result = await users.updateOne(
+        {
+          _id: req.user._id,
+          "mfa.enabled": { $ne: true },
+          "mfa.setupVerified": true,
+          "mfa.pendingEncrypted": mfa.pendingEncrypted,
+          "mfa.pendingExpiresAt": { $gt: new Date() },
+          "mfa.pendingLastStep": mfa.pendingLastStep
+        },
+        {
+          $set: {
+            "mfa.enabled": true,
+            "mfa.encrypted": mfa.pendingEncrypted,
+            "mfa.lastUsedStep": mfa.pendingLastStep,
+            "mfa.enabledAt": new Date()
+          },
+          $unset: {
+            "mfa.pendingEncrypted": "",
+            "mfa.pendingExpiresAt": "",
+            "mfa.pendingAttempts": "",
+            "mfa.pendingLastStep": "",
+            "mfa.setupVerified": ""
+          }
+        }
+      );
+
+      if (result.modifiedCount !== 1) {
+        return res.status(409).json({
+          message:
+            "MFA setup changed or expired. Try again."
+        });
+      }
+
+      // Clear the old session after enabling MFA.
+      res.clearCookie("cyvatrix_session", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: false,
+        path: "/api"
+      });
+
+      return res.status(200).json({
+        message:
+          "MFA enabled successfully. Please sign in again.",
+        enabled: true
+      });
+
+    } catch (error) {
+      console.error("MFA enable error:", error.message);
+
+      return res.status(500).json({
+        message: "Unable to enable MFA."
+      });
+    }
+  });
+
+
   return router;
 }
 
