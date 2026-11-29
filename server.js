@@ -40,6 +40,7 @@ const apiRoutes = {
   "/api/mfa/setup": "POST",
   "/api/mfa/verify-setup": "POST",
   "/api/mfa/login": "POST",
+  "/api/mfa/enable": "POST"
 };
 
 function proxyApi(req, res, requestPath) {
