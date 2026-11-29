@@ -25,7 +25,11 @@ const routes = {
   "/vulnerability.html": "vulnerability.html",
   "/js/vulnerability.js": "js/vulnerability.js",
   "/password-checker.html": "password-checker.html",
-  "/js/password-checker.js": "js/password-checker.js"
+  "/js/password-checker.js": "js/password-checker.js",
+  "/api/checklist": "GET",
+  "/api/checklist/update": "POST",
+  "/security-checklist.html": "security-checklist.html",
+  "/js/security-checklist.js": "js/security-checklist.js"
 };
 
 const mimeTypes = {

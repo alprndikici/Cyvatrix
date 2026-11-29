@@ -1,0 +1,204 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>Cyvatrix | Security Checklist</title>
+
+  <link rel="icon"
+        href="assets/logo.svg"
+        type="image/svg+xml">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/security-checklist.js" defer></script>
+
+  <style>
+    .checklist-main {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 0 20px 60px;
+    }
+
+    .checklist-panel {
+      background: #141c2e;
+      color: white;
+      border: 1px solid #29364f;
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 25px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid #29364f;
+    }
+
+    .checklist-item input {
+      margin-top: 5px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .checklist-item strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .checklist-item small {
+      display: block;
+      color: #aab5c8;
+      line-height: 1.5;
+    }
+
+    .checklist-progress {
+      display: block;
+      width: 100%;
+      height: 22px;
+      margin: 15px 0;
+    }
+
+    .checklist-actions {
+      margin-top: 24px;
+    }
+
+    #checklist-status {
+      margin-top: 15px;
+      min-height: 24px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="site-shell">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt=""
+           width="36" height="36">
+      <span>Cyvatrix</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="password-checker.html">
+        Password Checker
+      </a>
+    </nav>
+  </header>
+
+  <main class="checklist-main">
+    <h1>Personal Security Checklist</h1>
+
+    <p class="subtitle">
+      Track everyday habits that help protect
+      your accounts and personal information.
+    </p>
+
+    <section class="checklist-panel">
+      <h2>Your Security Progress</h2>
+
+      <progress
+        id="checklist-progress"
+        class="checklist-progress"
+        max="6"
+        value="0"
+      ></progress>
+
+      <p id="progress-label">Loading checklist...</p>
+
+      <div class="checklist-item">
+        <input type="checkbox" id="mfa-enabled" disabled>
+        <label for="mfa-enabled">
+          <strong>Multi-Factor Authentication</strong>
+          <small>
+            Automatically checked when MFA is enabled
+            on your Cyvatrix account.
+          </small>
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox"
+               data-check="uniquePasswords">
+        <label>
+          <strong>Use Unique Passwords</strong>
+          <small>
+            Avoid reusing passwords across accounts.
+          </small>
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox"
+               data-check="passwordManager">
+        <label>
+          <strong>Use a Password Manager</strong>
+          <small>
+            Store unique, strong passwords securely.
+          </small>
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox"
+               data-check="softwareUpdates">
+        <label>
+          <strong>Keep Software Updated</strong>
+          <small>
+            Install security updates for your devices
+            and applications.
+          </small>
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox"
+               data-check="phishingAwareness">
+        <label>
+          <strong>Recognize Phishing Attempts</strong>
+          <small>
+            Verify suspicious links, attachments,
+            and unexpected requests.
+          </small>
+        </label>
+      </div>
+
+      <div class="checklist-item">
+        <input type="checkbox"
+               data-check="regularBackups">
+        <label>
+          <strong>Maintain Regular Backups</strong>
+          <small>
+            Keep recoverable copies of important data.
+          </small>
+        </label>
+      </div>
+
+      <div class="checklist-actions">
+        <button
+          id="save-checklist"
+          class="btn btn-primary"
+          type="button"
+          disabled
+        >
+          Save Checklist
+        </button>
+      </div>
+
+      <p id="checklist-status"
+         role="status"
+         aria-live="polite"></p>
+    </section>
+  </main>
+
+</div>
+</body>
+</html>

@@ -10,6 +10,9 @@ const createMfaSetupRouter = require("./mfa-setup");
 const { randomUUID } = require("node:crypto");
 const createMfaLoginRouter = require("./mfa-login");
 const { writeLog } = require("./logger");
+const createSecurityChecklistRouter =
+  require("./security-checklist");
+
 function logEventSafely(event, status) {
   try {
     writeLog(event, status);
@@ -388,6 +391,11 @@ async function startServer() {
     app.use(
       "/api/mfa",
       createMfaSetupRouter(users, requireAuth)
+    );
+
+    app.use(
+      "/api/checklist",
+      createSecurityChecklistRouter(users, requireAuth)
     );
 
     app.listen(PORT, HOST, () => {
