@@ -34,6 +34,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const data = await response.json();
 
+      if (response.status === 202 && data.requiresMfa === true) {
+        message.textContent =
+          "Password verified. Redirecting to MFA verification...";
+
+        message.style.color = "#22c55e";
+
+        window.location.replace("mfa-login.html");
+        return;
+      }
+
       if (!response.ok) {
         message.textContent =
           data.message || "Login failed. Please try again.";

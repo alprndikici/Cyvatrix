@@ -18,7 +18,9 @@ const routes = {
   "/js/login.js": "js/login.js",
   "/dashboard.html": "dashboard.html",
   "/js/dashboard.js": "js/dashboard.js",
-  "/assets/logo.svg": "assets/logo.svg"
+  "/assets/logo.svg": "assets/logo.svg",
+  "/mfa-login.html": "mfa-login.html",
+  "/js/mfa-login.js": "js/mfa-login.js",
 };
 
 const mimeTypes = {
