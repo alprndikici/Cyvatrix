@@ -33,7 +33,7 @@ const apiRoutes = {
   "/api/register": "POST",
   "/api/login": "POST",
   "/api/me": "GET",
-  "/api/logout": "POST"
+  "/api/logout": "POST",
   "/api/mfa/status": "GET",
   "/api/mfa/setup": "POST",
   "/api/mfa/verify-setup": "POST"
