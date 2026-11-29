@@ -6,6 +6,7 @@ const { MongoClient } = require("mongodb");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
+const createMfaSetupRouter = require("./mfa-setup");
 const { writeLog } = require("./logger");
 function logEventSafely(event, status) {
   try {
@@ -306,6 +307,11 @@ async function startServer() {
         message: "Logout successful!"
       });
     });
+
+    app.use(
+      "/api/mfa",
+      createMfaSetupRouter(users, requireAuth)
+    );
 
     app.listen(PORT, HOST, () => {
       console.log(`Cyvatrix Backend running on port ${PORT}`);
