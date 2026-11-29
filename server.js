@@ -2,6 +2,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const handleNvdSearch = require("./nvd-search");
 
 const PORT = 3000;
 const BACKEND_HOST = "192.168.145.128";
@@ -21,6 +22,8 @@ const routes = {
   "/assets/logo.svg": "assets/logo.svg",
   "/mfa-login.html": "mfa-login.html",
   "/js/mfa-login.js": "js/mfa-login.js",
+  "/vulnerability.html": "vulnerability.html",
+  "/js/vulnerability.js": "js/vulnerability.js"
 };
 
 const mimeTypes = {
@@ -159,6 +162,11 @@ const server = http.createServer((req, res) => {
   } catch {
     res.writeHead(400);
     return res.end("Bad Request");
+  }
+
+  // NVD lookup runs on the internet-connected Front-End.
+  if (requestPath === "/api/nvd/search") {
+    return handleNvdSearch(req, res);
   }
 
   // API Proxy
