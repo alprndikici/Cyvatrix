@@ -26,8 +26,6 @@ const routes = {
   "/js/vulnerability.js": "js/vulnerability.js",
   "/password-checker.html": "password-checker.html",
   "/js/password-checker.js": "js/password-checker.js",
-  "/api/checklist": "GET",
-  "/api/checklist/update": "POST",
   "/security-checklist.html": "security-checklist.html",
   "/js/security-checklist.js": "js/security-checklist.js"
 };
@@ -49,7 +47,9 @@ const apiRoutes = {
   "/api/mfa/setup": "POST",
   "/api/mfa/verify-setup": "POST",
   "/api/mfa/login": "POST",
-  "/api/mfa/enable": "POST"
+  "/api/mfa/enable": "POST",
+  "/api/checklist": "GET",
+  "/api/checklist/update": "POST",
 };
 
 function proxyApi(req, res, requestPath) {
