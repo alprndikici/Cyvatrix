@@ -7,6 +7,8 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
 const createMfaSetupRouter = require("./mfa-setup");
+const { randomUUID } = require("node:crypto");
+const createMfaLoginRouter = require("./mfa-login");
 const { writeLog } = require("./logger");
 function logEventSafely(event, status) {
   try {
@@ -165,10 +167,68 @@ async function startServer() {
             message: "Invalid email or password."
         });
       }
-        
+       
+      
+        // Require second factor for MFA-enabled accounts.
+        if (user.mfa?.enabled === true) {
+          const challengeId = randomUUID();
+          const challengeExpiresAt =
+            new Date(Date.now() + 5 * 60 * 1000);
+
+          await users.updateOne(
+            { _id: user._id, "mfa.enabled": true },
+            {
+              $set: {
+                "mfa.challengeId": challengeId,
+                "mfa.challengeExpiresAt":
+                  challengeExpiresAt,
+                "mfa.challengeAttempts": 0
+              }
+            }
+          );
+
+          const pendingToken = jwt.sign(
+            {
+              sub: user._id.toString(),
+              purpose: "mfa",
+              jti: challengeId
+            },
+            process.env.JWT_SECRET,
+            {
+              algorithm: "HS256",
+              expiresIn: "5m",
+              issuer: "cyvatrix",
+              audience: "cyvatrix-mfa"
+            }
+          );
+
+          res.clearCookie("cyvatrix_session", {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false,
+            path: "/api"
+          });
+
+          res.cookie("cyvatrix_mfa_pending", pendingToken, {
+            httpOnly: true,
+            sameSite: "lax",
+            secure: false,
+            maxAge: 5 * 60 * 1000,
+            path: "/api"
+          });
+
+          return res.status(202).json({
+            requiresMfa: true,
+            message: "Enter your authenticator code."
+          });
+        }
+
         // Generate JWT after successful authentication.
         const token = jwt.sign(
-          { sub: user._id.toString() },
+          {
+            sub: user._id.toString(),
+            amr: ["pwd"]
+          },
           process.env.JWT_SECRET,
           {
             algorithm: "HS256",
@@ -259,6 +319,18 @@ async function startServer() {
           });
         }
 
+        if (
+        user.mfa?.enabled === true &&
+        (
+          !Array.isArray(decoded.amr) ||
+          !decoded.amr.includes("otp")
+        )
+        ) {
+        return res.status(401).json({            
+        message: "Multi-factor authentication required."
+        });
+        }
+
         req.user = user;
         next();
 
@@ -311,6 +383,11 @@ async function startServer() {
     app.use(
       "/api/mfa",
       createMfaSetupRouter(users, requireAuth)
+    );
+
+    app.use(
+      "/api/mfa",
+      createMfaLoginRouter(users)
     );
 
     app.listen(PORT, HOST, () => {
