@@ -27,7 +27,9 @@ const routes = {
   "/password-checker.html": "password-checker.html",
   "/js/password-checker.js": "js/password-checker.js",
   "/security-checklist.html": "security-checklist.html",
-  "/js/security-checklist.js": "js/security-checklist.js"
+  "/js/security-checklist.js": "js/security-checklist.js",
+  "/mfa-setup.html": "mfa-setup.html",
+  "/js/mfa-setup.js": "js/mfa-setup.js"
 };
 
 const mimeTypes = {

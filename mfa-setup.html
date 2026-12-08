@@ -1,0 +1,235 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Cyvatrix | Set Up MFA</title>
+
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/mfa-setup.js" defer></script>
+
+  <style>
+    .mfa-main {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 0 24px 60px;
+    }
+
+    .mfa-card {
+      background: #141c2e;
+      border: 1px solid #29364f;
+      border-radius: 16px;
+      padding: 30px;
+      margin-top: 24px;
+      color: #fff;
+    }
+
+    .mfa-card h2 {
+      margin-bottom: 14px;
+    }
+
+    .mfa-card p {
+      margin: 14px 0;
+      line-height: 1.6;
+    }
+
+    .mfa-input {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 12px 0 20px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0b1220;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .mfa-secret {
+      display: block;
+      padding: 16px;
+      background: #0b1220;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      overflow-wrap: anywhere;
+      user-select: all;
+      margin: 18px 0;
+      font-size: 16px;
+    }
+
+    .mfa-step[hidden] {
+      display: none;
+    }
+
+    #mfa-message {
+      margin-top: 20px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+
+<body>
+<div class="site-shell">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt=""
+           width="36" height="36">
+      <span>Cyvatrix</span>
+    </a>
+
+    <nav class="nav">
+      <a class="nav-link" href="dashboard.html">
+        Dashboard
+      </a>
+    </nav>
+  </header>
+
+  <main class="mfa-main">
+    <h1>Multi-Factor Authentication</h1>
+
+    <p class="subtitle">
+      Add an extra layer of security to your
+      Cyvatrix account.
+    </p>
+
+    <section class="mfa-card">
+
+      <!-- STEP 1: START SETUP -->
+      <div id="setup-step" class="mfa-step" hidden>
+        <h2>Set Up Your Authenticator</h2>
+
+        <p>
+          Enter your current account password
+          to begin MFA setup.
+        </p>
+
+        <form id="setup-form">
+          <label for="setup-password">
+            Current Password
+          </label>
+
+          <input
+            id="setup-password"
+            class="mfa-input"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button class="btn btn-primary" type="submit">
+            Start MFA Setup
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: VERIFY AUTHENTICATOR -->
+      <div id="verify-step" class="mfa-step" hidden>
+        <h2>Connect Your Authenticator App</h2>
+
+        <p>
+          Open Google Authenticator or Microsoft
+          Authenticator and choose to add an account
+          using a setup key.
+        </p>
+
+        <p>Account name: Cyvatrix</p>
+        <p>Key type: Time-based</p>
+
+        <strong>Your Setup Key:</strong>
+        <code id="setup-secret" class="mfa-secret"></code>
+
+        <p>
+          Keep this key private. Enter the 6-digit
+          code shown in your authenticator app.
+        </p>
+
+        <form id="verify-form">
+          <label for="verify-code">
+            Authentication Code
+          </label>
+
+          <input
+            id="verify-code"
+            class="mfa-input"
+            type="text"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            minlength="6"
+            maxlength="6"
+            required
+          >
+
+          <button class="btn btn-primary" type="submit">
+            Verify Authenticator
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 3: ENABLE MFA -->
+      <div id="enable-step" class="mfa-step" hidden>
+        <h2>Enable MFA</h2>
+
+        <p>
+          Your authenticator has been verified.
+          Confirm your password to activate MFA.
+        </p>
+
+        <form id="enable-form">
+          <label for="enable-password">
+            Current Password
+          </label>
+
+          <input
+            id="enable-password"
+            class="mfa-input"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button class="btn btn-primary" type="submit">
+            Enable MFA
+          </button>
+        </form>
+
+        <p>
+          <button id="restart-setup"
+                  type="button"
+                  class="btn">
+            Restart Setup
+          </button>
+        </p>
+      </div>
+
+      <!-- ALREADY ENABLED -->
+      <div id="enabled-step" class="mfa-step" hidden>
+        <h2>MFA Is Enabled</h2>
+
+        <p>
+          Your Cyvatrix account is protected
+          with multi-factor authentication.
+        </p>
+
+        <a href="dashboard.html" class="btn btn-primary">
+          Back to Dashboard
+        </a>
+      </div>
+
+      <p id="mfa-message"
+         role="status"
+         aria-live="polite">
+        Checking MFA status...
+      </p>
+
+    </section>
+  </main>
+
+</div>
+</body>
+</html>
